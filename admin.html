@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic dashboard | Moon Pets</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7fbfc;--navy:#0f4f5c;--ink:#16343b;--muted:#5d7479;--lav:#e3f3f5;--pink:#ff7fb6;--pink-d:#d6337f;--line:#d9ebee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-size:22px;font-weight:600;white-space:nowrap}.logo small{font-family:Nunito;font-size:12px;color:var(--muted);margin-inline-start:6px}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.dk{background:var(--pink-d);color:#fff;border-color:var(--pink-d)}
+.bar{max-width:1180px;margin:0 auto;padding:14px 18px 0}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:10px;cursor:pointer;color:var(--muted);font-weight:700}
+.seg button.on{background:var(--navy);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:16px 18px 60px}
+.tip{background:#fff8ea;border:1px solid #efd9a7;border-radius:14px;padding:10px 14px;font-size:13px;color:#7a5a17;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;text-align:start}
+.st span{font-size:13px;color:var(--muted)}.st b{display:block;font-size:30px;font-family:Fraunces,serif;line-height:1.1}.st.warn b{color:var(--pink-d)}
+.day{font-weight:800;margin:18px 0 8px;color:var(--muted);font-size:13px}
+.cards{display:grid;gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center}
+.card .tm{font-weight:800;font-size:18px}.who b{font-size:16px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.who div{color:var(--muted);font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;color:var(--c);background:var(--bg)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts button,.acts a{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;cursor:pointer;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.acts .ok{background:#2f6f4f;border-color:#2f6f4f;color:#fff}.acts .dn{background:var(--navy);border-color:var(--navy);color:#fff}.acts .wa{color:#128c3e;border-color:#bfe5cb}.acts .ns{color:#b42318}
+@media(max-width:760px){.card{grid-template-columns:70px 1fr}.acts{grid-column:1/-1;justify-content:flex-start}}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.cl{display:grid;grid-template-columns:320px 1fr;gap:14px}@media(max-width:800px){.cl{grid-template-columns:1fr}}
+.list{background:#fff;border:1px solid var(--line);border-radius:18px;max-height:70vh;overflow:auto}
+.list div{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}.list div:hover,.list div.on{background:var(--lav)}.list small{color:var(--muted)}
+.due{color:#b42318;font-weight:800}.soon{color:#b7791f;font-weight:800}
+.prof{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.prof h2{font-family:Fraunces,serif;font-size:30px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.grid2 label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.grid2 input,.prof textarea{border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--bg);width:100%}
+.hist{margin-top:14px;font-size:14px}.hist div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+dialog{border:0;border-radius:20px;padding:22px;width:min(520px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.3)}dialog::backdrop{background:rgba(35,33,74,.45)}
+dialog h3{font-family:Fraunces,serif;font-size:26px;margin-bottom:10px}dialog form{display:grid;gap:10px}
+dialog label{display:grid;gap:4px;font-size:13px;font-weight:700}dialog input,dialog select,dialog textarea{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;flex-wrap:wrap;gap:6px}.chk label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;transition:transform .25s;z-index:99}.toast.on{transform:translateX(-50%) translateY(0)}
+html[lang=ar] body,html[lang=ar] button,html[lang=ar] input,html[lang=ar] select,html[lang=ar] textarea{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo"><img src="img/logo.jpg" alt="" width="34" height="34" style="border-radius:50%;vertical-align:middle"> Moon Pets<small data-t="sub">Clinic dashboard</small></div><span class="sp"></span>
+  <button class="btn dk" id="addB" data-t="add">+ New booking</button><a class="btn" id="lang" href="admin-ar.html">العربية</a><a class="btn" id="site" href="index.html" data-t="site">Website</a>
+</div></header>
+<div class="bar"><div class="seg" id="vSeg"><button data-v="today" class="on" data-t="v1">Today</button><button data-v="next" data-t="v2">Upcoming</button><button data-v="pets" data-t="v3">Pets & vaccines</button></div></div>
+<main>
+  <div class="tip" data-t="tip">Demo with sample bookings and pets. Website bookings appear here instantly. One tap to confirm, finish or send a reminder. In the real version this is protected by a login and stored in a secure online database.</div>
+  <div class="stats" id="stats"></div>
+  <div id="view"></div>
+</main>
+<dialog id="dlg"><h3 data-t="nbt">New booking</h3><form id="af" method="dialog">
+  <div class="two"><label><span data-t="fo">Owner name</span><input name="owner" required></label><label><span data-t="fp">Phone</span><input name="phone" required dir="ltr"></label></div>
+  <div class="two"><label><span data-t="fn">Pet name</span><input name="pet" required></label><label><span data-t="fk">Pet type</span><select name="kind" id="fK"></select></label></div>
+  <label><span data-t="fs">Services</span><div class="chk" id="fSv"></div></label>
+  <div class="two"><label><span data-t="fd">Day</span><input type="date" name="date" required></label><label><span data-t="ft">Time</span><select name="time" id="fTm"></select></label></div>
+  <label><span data-t="fno">Note</span><textarea name="note" rows="2"></textarea></label>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" value="cancel" formnovalidate data-t="cancel">Cancel</button><button class="btn dk" value="save" data-t="save">Save booking</button></div>
+</form></dialog>
+<div class="toast" id="toastEl"></div>
+<script src="data.js"></script>
+<script>
+const AR=MP.AR,X=(e,a)=>AR?a:e;
+const T={sub:'لوحة تحكم العيادة',add:'+ حجز جديد',site:'الموقع',v1:'اليوم',v2:'القادمة',v3:'الحيوانات والتطعيمات',
+tip:'نسخة تجريبية بحجوزات وحيوانات افتراضية. حجوزات الموقع تظهر هنا فورًا. ضغطة واحدة للتأكيد أو الإنهاء أو إرسال تذكير. في النسخة الحقيقية تكون محمية بكلمة مرور ومحفوظة في قاعدة بيانات آمنة على الإنترنت.',
+nbt:'حجز جديد',fo:'اسم المالك',fp:'الهاتف',fn:'اسم الحيوان',fk:'النوع',fs:'الخدمات',fd:'اليوم',ft:'الوقت',fno:'ملاحظة',cancel:'إلغاء',save:'حفظ الحجز'};
+if(AR){document.querySelectorAll('[data-t]').forEach(e=>{if(T[e.dataset.t])e.innerHTML=T[e.dataset.t]});document.title='لوحة تحكم العيادة | Moon Pets';lang.textContent='English';lang.href='admin.html';site.href='ar.html'}
+let view='today',sel=null,q='';
+const svTxt=a=>(a.services||[]).map(s=>MP.L(MP.sv(s))).join(X(', ','، '));
+const pkey=a=>MP.waNum(a.phone)+'|'+a.pet;
+const daysTo=d=>Math.round((new Date(d+'T12:00')-new Date(MP.day(0)+'T12:00'))/864e5);
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('on'),1800)}
+function setStatus(id,s){const A=MP.all(),a=A.find(x=>x.id==id);a.status=s;MP.save(A);
+ if(s==='Done'&&(a.services||[]).includes('vaccine')){const P=MP.pets(),k=pkey(a);P[k]=P[k]||{};P[k].vaxDue=MP.iso(new Date(new Date(a.date+'T12:00').getTime()+365*864e5));MP.savePets(P)}
+ render();toast(X('Saved: ','تم الحفظ: ')+MP.L(MP.STATUS[s]))}
+const waAppt=a=>`https://wa.me/${MP.waNum(a.phone)}?text=${encodeURIComponent(X(`Hi ${a.owner.split(' ')[0]}, this is Moon Pets Veterinary Clinic. A reminder of ${a.pet}'s ${svTxt(a)} on ${MP.niceDay(a.date)} at ${MP.t12(a.time)}. See you soon!`,`أهلًا ${a.owner.split(' ')[0]}، معك عيادة Moon Pets البيطرية. تذكير بموعد ${a.pet} (${svTxt(a)}) يوم ${MP.niceDay(a.date)} الساعة ${MP.t12(a.time)}. في انتظاركم!`))}`;
+const waVax=(o,phone,pet,d)=>`https://wa.me/${MP.waNum(phone)}?text=${encodeURIComponent(X(`Hi ${o.split(' ')[0]}, this is Moon Pets. ${pet}'s next vaccine is due on ${MP.niceDay(d)}. Reply to book a time!`,`أهلًا ${o.split(' ')[0]}، معك Moon Pets. موعد تطعيم ${pet} القادم يوم ${MP.niceDay(d)}. رد علينا لحجز موعد!`))}`;
+function card(a){const S=MP.STATUS[a.status];
+ return `<div class="card" style="--c:${S.c}"><div class="tm">${MP.t12(a.time)}</div>
+ <div class="who"><b data-k="${pkey(a)}">${{cat:'🐱',dog:'🐶',bird:'🦜',other:'🐾'}[a.kind]||'🐾'} ${MP.esc(a.pet)}</b> <span class="pill">${MP.L(S)}</span><div>${MP.esc(svTxt(a))} · ${MP.esc(a.owner)} · <span dir="ltr">${MP.esc(a.phone)}</span>${a.src==='Website'?` · <b style="color:var(--pink-d);text-decoration:none">${X('Website','الموقع')}</b>`:''}</div>${a.note?`<div>${MP.esc(a.note)}</div>`:''}</div>
+ <div class="acts">${a.status==='New'?`<button class="ok" data-id="${a.id}" data-s="Confirmed">${X('Confirm','تأكيد')}</button>`:''}${['New','Confirmed'].includes(a.status)?`<button class="dn" data-id="${a.id}" data-s="Done">${X('Done','تم')}</button><button class="ns" data-id="${a.id}" data-s="No-show">${X('No-show','لم يحضر')}</button>`:`<button data-id="${a.id}" data-s="Confirmed">${X('Undo','تراجع')}</button>`}
+ <a class="wa" target="_blank" rel="noopener" href="${waAppt(a)}">WhatsApp</a><a href="tel:${MP.esc(a.phone)}">${X('Call','اتصال')}</a></div></div>`}
+function petList(){const m={};MP.all().forEach(a=>{const k=pkey(a);(m[k]=m[k]||{pet:a.pet,kind:a.kind,owner:a.owner,phone:a.phone,v:[]}).v.push(a)});const P=MP.pets();Object.keys(m).forEach(k=>m[k].rec=P[k]||{});return m}
+const view_=document.getElementById('view');
+function render(){
+ vSeg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ const A=MP.all(),td=MP.day(0),tA=A.filter(a=>a.date===td),PL=petList();
+ const vaxDue=Object.values(PL).filter(p=>p.rec.vaxDue&&daysTo(p.rec.vaxDue)<=14).length;
+ stats.innerHTML=[[X('Today','اليوم'),tA.length,'today'],[X('To confirm','بانتظار التأكيد'),A.filter(a=>a.status==='New'&&a.date>=td).length,'next','warn'],[X('Pets in records','حيوانات مسجلة'),Object.keys(PL).length,'pets'],[X('Vaccines due (14 days)','تطعيمات مستحقة (14 يومًا)'),vaxDue,'pets','warn']].map(s=>`<button class="st ${s[3]||''}" data-go="${s[2]}"><span>${s[0]}</span><b>${s[1]}</b></button>`).join('');
+ if(view==='today'){const L=tA.sort((a,b)=>a.time.localeCompare(b.time));view_.innerHTML=L.length?`<div class="cards">${L.map(card).join('')}</div>`:`<div class="empty">${X('No visits today.','لا توجد زيارات اليوم.')}</div>`}
+ else if(view==='next'){const L=A.filter(a=>a.date>td).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),g={};L.forEach(a=>(g[a.date]=g[a.date]||[]).push(a));
+  view_.innerHTML=`<div class="tools"><button class="btn" id="csv">${X('Export to Excel (CSV)','تصدير إلى Excel (CSV)')}</button></div>`+(L.length?Object.entries(g).map(([d,l])=>`<div class="day">${MP.niceDay(d)} · ${l.length}</div><div class="cards">${l.map(card).join('')}</div>`).join(''):`<div class="empty">${X('No upcoming visits.','لا توجد زيارات قادمة.')}</div>`)}
+ else pets(PL);
+}
+function dueTxt(d){if(!d)return X('No vaccine date','لا يوجد موعد تطعيم');const n=daysTo(d);return n<0?`<span class="due">${X('Vaccine overdue','التطعيم متأخر')} (${MP.niceDay(d)})</span>`:n<=14?`<span class="soon">${X('Vaccine due','تطعيم مستحق')} ${MP.niceDay(d)}</span>`:`${X('Next vaccine','التطعيم القادم')} ${MP.niceDay(d)}`}
+function pets(PL){const ks=Object.keys(PL).filter(k=>!q||(PL[k].pet+' '+PL[k].owner).toLowerCase().includes(q)||k.includes(q.replace(/\D/g,'')||'#')).sort((a,b)=>(PL[a].rec.vaxDue||'9')<(PL[b].rec.vaxDue||'9')?-1:1);
+ if(!sel||!PL[sel])sel=ks[0];const p=PL[sel];
+ view_.innerHTML=`<div class="tools"><input id="qq" placeholder="${X('Search pet, owner or phone','ابحث باسم الحيوان أو المالك أو الهاتف')}" value="${MP.esc(q)}"></div><div class="cl"><div class="list">${ks.map(k=>`<div data-pk="${MP.esc(k)}" class="${k===sel?'on':''}"><b>${{cat:'🐱',dog:'🐶'}[PL[k].kind]||'🐾'} ${MP.esc(PL[k].pet)}</b> <small>· ${MP.esc(PL[k].owner)}</small><br><small>${dueTxt(PL[k].rec.vaxDue)}</small></div>`).join('')}</div>
+ ${p?`<div class="prof"><h2>${{cat:'🐱',dog:'🐶'}[p.kind]||'🐾'} ${MP.esc(p.pet)}</h2><p style="color:var(--muted)">${X('Owner','المالك')}: ${MP.esc(p.owner)} · <span dir="ltr">${MP.esc(p.phone)}</span></p>
+ <p style="margin-top:8px">${dueTxt(p.rec.vaxDue)}</p>
+ <div class="grid2"><label>${X('Breed','السلالة')}<input data-f="breed" value="${MP.esc(p.rec.breed||'')}"></label><label>${X('Age','العمر')}<input data-f="age" value="${MP.esc(p.rec.age||'')}"></label><label>${X('Next vaccine date','موعد التطعيم القادم')}<input type="date" data-f="vaxDue" value="${p.rec.vaxDue||''}"></label><label>${X('Weight (kg)','الوزن (كجم)')}<input data-f="weight" value="${MP.esc(p.rec.weight||'')}"></label></div>
+ <label style="display:grid;gap:4px;font-size:13px;font-weight:700;margin-top:10px">${X('Medical notes (allergies, behaviour, treatment)','ملاحظات طبية (حساسية، سلوك، علاج)')}<textarea data-f="notes" rows="3">${MP.esc(p.rec.notes||'')}</textarea></label>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn dk" id="nb2">${X('+ Book a visit','+ حجز زيارة')}</button>${p.rec.vaxDue?`<a class="btn" style="color:#128c3e" target="_blank" rel="noopener" href="${waVax(p.owner,p.phone,p.pet,p.rec.vaxDue)}">${X('WhatsApp vaccine reminder','تذكير بالتطعيم على واتساب')}</a>`:''}</div>
+ <div class="hist">${p.v.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).map(a=>`<div><span>${MP.niceDay(a.date)} · ${MP.esc(svTxt(a))}</span><span class="pill" style="--c:${MP.STATUS[a.status].c}">${MP.L(MP.STATUS[a.status])}</span></div>`).join('')}</div></div>`:''}</div>`;
+ const qq=document.getElementById('qq');qq.oninput=()=>{q=qq.value.toLowerCase();const pos=qq.selectionStart;render();const n=document.getElementById('qq');n.focus();n.setSelectionRange(pos,pos)};
+ view_.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{const P=MP.pets();P[sel]=P[sel]||{};P[sel][i.dataset.f]=i.value;MP.savePets(P);toast(X('Saved','تم الحفظ'));if(i.dataset.f==='vaxDue')render()});
+ const nb2=document.getElementById('nb2');if(nb2)nb2.onclick=()=>openNew(p);
+}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.s&&t.dataset.id)setStatus(t.dataset.id,t.dataset.s);
+ if(t.dataset.v){view=t.dataset.v;render()}
+ if(t.closest('[data-go]')){view=t.closest('[data-go]').dataset.go;render()}
+ if(t.dataset.k){sel=t.dataset.k;view='pets';render()}
+ if(t.closest('[data-pk]')){sel=t.closest('[data-pk]').dataset.pk;render()}
+ if(t.id==='csv'){const rows=[['Date','Time','Owner','Phone','Pet','Type','Services','Status','Source','Note'],...MP.all().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(a=>[a.date,a.time,a.owner,a.phone,a.pet,a.kind,(a.services||[]).map(s=>MP.sv(s).en).join(' + '),a.status,a.src,a.note])];
+  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'}));l.download='moon-pets-bookings.csv';l.click()}
+});
+fK.innerHTML=MP.PETS.map(p=>`<option value="${p.id}">${MP.L(p)}</option>`).join('');
+fSv.innerHTML=MP.SERVICES.map(s=>`<label><input type="checkbox" value="${s.id}">${MP.L(s)}</label>`).join('');
+fTm.innerHTML=MP.SLOTS.map(t=>`<option value="${t}">${MP.t12(t)}</option>`).join('');
+function openNew(p){af.reset();af.date.value=MP.day(0);if(p){af.owner.value=p.owner;af.phone.value=p.phone;af.pet.value=p.pet;af.kind.value=p.kind}dlg.showModal()}
+addB.onclick=()=>openNew();
+af.addEventListener('submit',e=>{if(!e.submitter||e.submitter.value!=='save')return;const sv=[...fSv.querySelectorAll('input:checked')].map(i=>i.value);
+ if(!sv.length){e.preventDefault();toast(X('Choose a service','اختر خدمة'));return}
+ const f=new FormData(af);MP.add({owner:f.get('owner').trim(),phone:f.get('phone').trim(),pet:f.get('pet').trim(),kind:f.get('kind'),services:sv,date:f.get('date'),time:f.get('time'),note:f.get('note').trim(),src:'Phone',status:'Confirmed'});
+ view=f.get('date')===MP.day(0)?'today':'next';render();toast(X('Booking saved','تم حفظ الحجز'))});
+addEventListener('storage',render);
+render();
+</script>
+</body>
+</html>
